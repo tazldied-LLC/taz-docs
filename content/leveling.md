@@ -24,7 +24,7 @@ everything below lives under `/level settings`, the dashboard's leveling page, o
 - `channel` / `clearchannel` - where level-up announcements post - optional. with no channel set, taz posts in whichever channel the member actually leveled up in, instead of staying silent.
 - level-up message (dashboard only) - customize what's posted on level-up - plain text, a full embed, or a dedicated "level up" image card styled like the rank card (not a copy of `/rank`'s card - built around the old->new level transition instead). text supports `{user}`/`{username}`/`{server}`/`{memberCount}` plus `{level}`/`{oldLevel}`/`{newLevel}`.
 - `curve` / `xppermessage` - how much xp a message earns (7-15 by default, up to 1,000 before boosts), and how the level curve scales.
-- `rolestackmode` - whether level roles stack or replace the previous tier.
+- `rolestackmode mode: roles:` - whether roles stack or replace the previous tier. `roles` picks level roles (the default), prestige roles or voice roles, so each can work differently.
 - `prestige` - the level required to prestige. unset means prestige is disabled - there's no sane default.
 - `dailycap from: xp:` - the most xp a member can earn in a day, with separate caps for messages and voice. see [daily xp cap](#daily-cap).
 - `decay` - opt-in weekly xp decay for inactive members. off by default.
@@ -120,7 +120,20 @@ the file names channels and roles by their discord ids, so when you load it into
 - `/level user vchours user: operation: hours:` - add, remove or set someone's hours in voice (decimals work, like `1.5`). it only changes their voice hours, never their xp, and their voice roles follow the new total. it lands in your mod log with the before and after (the **Levels** toggle). members who turned off data collection with `/me` can't be given hours.
 :::
 
-prestige and voice roles stack or replace each other the same way level roles do (`rolestackmode`): with "only keep the highest", reaching a higher one takes the lower one off. setting a new one hands it to everyone who already qualifies. a role above what someone has reached only comes off when staff lower their hours below it, so roles you hand out yourself are left alone. all of this is on the dashboard's leveling page too, under "prestige", "voice roles" and "change voice hours", and it's free.
+prestige and voice roles stack or replace each other the same way level roles do, until you give them their own choice with `/level settings rolestackmode roles:` (or the pickers under "prestige roles" and "voice roles" on the dashboard): with "only keep the highest", reaching a higher one takes the lower one off, and switching to it takes the lower ones off everyone right away. setting a new one hands it to everyone who already qualifies. a role above what someone has reached only comes off when staff lower their hours below it, so roles you hand out yourself are left alone. all of this is on the dashboard's leveling page too, under "prestige", "voice roles" and "change voice hours", and it's free.
+
+## xp drops {#xp-drops}
+
+every so often taz posts a button in a channel where people are chatting, and the first member to grab it gets the xp. off until you turn it on.
+
+::: commands
+- `/level xpdrop settings enabled: every_minutes: min_xp: max_xp:` - random drops on or off, about how often (it varies around this, so drops don't land like clockwork), and the range each drop picks its xp from. 120 minutes and 50-150 xp by default.
+- `/level xpdrop channel action: channel:` - add or remove a channel drops can land in, up to 25. random drops only go in these.
+- `/level xpdrop spawn xp: channel:` - drop one right now, anywhere taz can post. `xp` is optional.
+- `/level xpdrop status` - how drops are set up.
+:::
+
+a random drop only lands while a channel is busy (a few messages from more than one person in the last few minutes), so it doesn't sit in a dead channel for whoever wanders by. the button lights up a few seconds after the drop appears, so nobody can grab it the instant it lands. members who can't earn xp (exempt, or data collection off) can't grab one, the same person can't win twice within half an hour, and a drop nobody grabs disappears after 5 minutes. there's one drop at a time per server. drops don't count toward the [daily xp cap](#daily-cap). all of this is on the dashboard's leveling page too, under "XP drops".
 
 ## daily xp cap {#daily-cap}
 
