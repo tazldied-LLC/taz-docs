@@ -62,8 +62,6 @@ right-click a message or a person and open **Apps** for three shortcuts. they wo
 
 `/pfp`, `/banner`, `/caption`, `/imgfx`, `/gif`, `/cats`, `/dogs`, `/flip`, `/roll`, `/ship` and `/info` have a `private:` option, so only you see the reply - handy in someone else's server, where everyone sees it otherwise.
 
-outside taz's servers, an image you upload to `/caption`, `/imgfx`, `/gif` or **Caption this** is checked against taz's image rules before she posts it, the same check her own avatar gets. if it breaks one, she doesn't post it and tells only you. profile pictures aren't checked.
-
 everything else - moderation, levels, counting, tickets and the rest - needs taz in the server itself. in a server that limits outside apps, discord may show her replies only to you.
 
 when you use her outside her servers, taz only gets the command you ran, what you picked in it, and who you are. she can't read that chat's messages or see who else is in it.
