@@ -146,16 +146,19 @@ almost everything here also has an equivalent on the [dashboard](/dashboard)'s g
 
 ## copying settings to another server {#copy-settings}
 
-the dashboard's general, moderation, tickets and fun pages each end with a "copy settings" section: download that page's settings as a file, and load one back here or into another server. loading shows which settings it would replace and changes nothing until you confirm. it needs Manage Server, Administrator, or edit access to that page, and it's logged in your mod log like any other settings change.
+the dashboard's general, moderation, tickets and fun pages each end with a "copy settings" section: download that page's settings as a file, and load one back here or into another server. loading shows what it would change and changes nothing until you confirm. it needs Manage Server, Administrator, or edit access to that page, and it's logged in your mod log like any other settings change.
 
-- **general** - prefixes, timezone, brand color, welcome and leave messages, auto-roles, auto-response exemptions, suggestions, the weekly digest, and which of those are on. the bot's own nickname, avatar, banner and bio aren't in it, and neither are sticky messages, custom commands, auto-responses, reaction roles or voice hubs.
-- **moderation** - the mod log channel and its toggles, filters and what they do, bot detection, raid mode, jail, the warn ladder, minimum account age, `/snipe`, and the rest of the misc settings. word lists, fake permissions and antinuke aren't in it.
-- **tickets** - ticket defaults, claiming and ratings, and modmail. panels aren't in it.
-- **fun** - birthday announcements: the channel, role and message. counting, starboard and giveaways aren't in it.
+- **general** - prefixes, timezone, brand color, welcome and leave messages, auto-roles, auto-response exemptions, suggestions, the weekly digest, which of those are on, custom commands and auto-responses. the bot's own nickname, avatar, banner and bio aren't in it, and neither are sticky messages, reaction roles or voice hubs, since those belong to channels and messages on the server they're on.
+- **moderation** - the mod log channel and its toggles, filters and what they do, word lists, bot detection, raid mode, jail, the warn ladder, minimum account age, `/snipe`, and the rest of the misc settings. fake permissions aren't in it.
+- **tickets** - ticket defaults, claiming and ratings, modmail, and ticket panels. a panel that's already posted on the server you load into is edited in place; a new one still needs sending.
+- **fun** - birthday announcements, the starboard, and the counting rules (bans, math, deleting chatter, mistakes, milestones). counting channels, everyone's counts and giveaways aren't in it.
+- **antinuke** - on the moderation page's antinuke tab, for the server owner and antinuke managers only: the rules and limits, punishment, alerts, trusted roles, and whether it's on. trusted users and managers are never in the file, so loading one can't trust anybody.
 
 leveling has the same thing, plus slash commands for it - see [copying leveling settings](/docs/leveling#settings).
 
-the file names channels and roles by their discord ids, so in a different server anything that server doesn't have is left out (the preview says how many). if none of a setting's channels or roles exist there, the server keeps its own for that setting instead of losing it.
+lists - word lists, custom commands, auto-responses and ticket panels - are added to, not swapped out: one with the same name as something already there replaces it, a new one is added, and nothing that's only on the server you load into is deleted. they go through the same checks and [taz plus](/plus) limits as adding them by hand, so anything over the limit, or that taz would refuse, is named in the preview and skipped.
+
+the file names channels, roles and custom emojis by their discord ids, so in a different server anything that server doesn't have is left out (the preview says how many). if none of a setting's channels or roles exist there, the server keeps its own for that setting instead of losing it. custom command actions that give a missing role or open a form from the other server are left out the same way.
 
 ## mentions in messages {#mentions}
 

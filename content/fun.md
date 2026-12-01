@@ -21,6 +21,7 @@ members count up together, one number per message, one person - get the number w
 - `/counting unban` / `clear-strikes` - undo a counting ban, or clear someone's strikes - bans are server-wide, across every counting channel. both the automatic ban and the pardon are written to your mod log (the **Counting Bans** logging toggle), so a quietly-applied ban isn't invisible after the fact.
 - `/counting settings bans_enabled: ban_limit: math_enabled:` - configure the ban-on-too-many-mistakes behavior, and whether a math expression counts as the next number.
 - `/counting settings mistakes: mistake_notice:` - what a wrong number does, and whether taz tells people in the channel or by DM - see [wrong numbers](#counting-mistakes).
+- `/counting settings right_emoji: wrong_emoji:` - what taz reacts with for a right and a wrong number - any emoji, or one of your server's own. ✅ and ❌ by default; `reset` puts the default back. if a server emoji is deleted later, taz goes back to the default.
 - `/counting settings delete_chatter: delete_after: chatter_message:` - what happens to messages that aren't counting - see below.
 - `/counting milestone add type: number: role:` / `remove` / `list` - roles for counting milestones - see [milestone roles](#counting-milestones).
 - `/counting settings milestones: milestone_roles: milestone_announce:` - turn milestone roles on or off, keep every one or only the highest, and whether taz celebrates in the channel.
@@ -88,6 +89,8 @@ two cross-server leaderboards, ranking every server taz is in against each other
 :::
 
 you can hide yourself from the global leaderboard with [`/me leaderboards state:hidden`](/docs/profile#me); a server can hide itself entirely from the dashboard's counting settings.
+
+the dashboard's counting section can also export your server's counts as a CSV: how many numbers each member has counted in each channel, with each channel's current and highest number.
 
 ## image tools {#image-tools}
 
