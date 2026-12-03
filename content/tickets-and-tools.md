@@ -109,10 +109,12 @@ the forms page needs the same dashboard access as tickets: view to read response
 ## reaction roles {#reaction-roles}
 
 ::: commands
-- `/reactionroles` - creates a new panel - posts the message and adds the reactions itself.
+- `/reactionroles title: description: role1: emoji1: ... plain: role_list: color:` - creates a new panel with up to 5 roles - posts the message and adds the reactions itself. `plain` posts a normal message instead of an embed, `role_list` turns the list of roles under the text off or on (on by default), and `color` sets the embed's color as a hex code like `#e05585`.
 :::
 
-editing an existing panel's title, description, or role pairs is dashboard-only, under the general settings page.
+the dashboard's general settings page can do more: up to 20 roles per panel, and the full embed editor - title, color, image, thumbnail, fields, footer, author and timestamp. turn off "send as embed" to post the panel as a plain message with the reactions under it. "show the role list" adds a list of each emoji and its role at the bottom; give it your own heading, or turn it off if your text already lists the roles. role mentions in a panel never ping anyone.
+
+everything about a panel can be changed after it's posted, from the same page: its look (including switching between an embed and a plain message), adding or removing roles, or deleting it. the message is edited in place, so the reactions members already added stay put.
 
 ## giveaways {#giveaways}
 
