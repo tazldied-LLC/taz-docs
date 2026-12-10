@@ -53,7 +53,7 @@ these are standalone commands - use them directly, no menu required.
 
 ::: commands
 - `/case view|reason|note|delete` - look up a case, fix its reason, leave a private staff note on someone, or delete a case - see [moderation history](#cases).
-- `/rolemonitor check|add|remove|list` - see when everyone with a role last sent a message, and who's gone quiet - see [role monitor](#role-monitor).
+- `/rolemonitor check|add|edit|remove|list` - see when everyone with a role last sent a message, who's gone quiet, and optionally take the role off them - see [role monitor](#role-monitor).
 :::
 
 ## moderation history (cases) {#cases}
@@ -124,15 +124,43 @@ all of the above is on `/mod menu` and the dashboard's moderation page too, jail
 for keeping an eye on a staff team (or any role): who has it, when each of them last sent a message, and who's gone quiet. pick a role, optionally one channel to count (say, your staff chat - otherwise a message anywhere in the server counts, threads included), and how many days without a message makes someone "quiet" (7 by default, up to 365).
 
 ::: commands
-- `/rolemonitor add role: channel: quiet_days: report_channel:` - start watching a role. add the same role again with a different channel to watch both. give it a `report_channel` and taz posts a list of who's gone quiet there once a week. needs Manage Server.
+- `/rolemonitor add role: channel: quiet_days:` - start watching a role. add the same role again with a different channel to watch both. it also takes every setting below. needs Manage Server.
+- `/rolemonitor edit role: channel:` - change a monitor's settings. only the options you pick change; the rest stay as they are. needs Manage Server.
 - `/rolemonitor check role: channel: quiet_days: quiet_only: private:` - everyone with the role and when they last sent a message, never-posted and longest-quiet first. `quiet_only` lists just the quiet ones; `quiet_days` overrides the monitor's own for this one look.
-- `/rolemonitor list` - the server's monitors.
+- `/rolemonitor list` - the server's monitors and how each is set up.
 - `/rolemonitor remove role: channel:` - stop watching one. needs Manage Server.
 :::
 
-`check` and `list` are open to anyone with Moderate Members, and the whole command can be handed out as a [fake permission](#fake-permissions). the dashboard's moderation page has a **role monitor** tab with the same thing: add and edit monitors, see each one's members with a quiet-only filter, and export them as a CSV. a server can have up to 10 monitors.
+`check` and `list` are open to anyone with Moderate Members, and the whole command can be handed out as a [fake permission](#fake-permissions). the dashboard's moderation page has a **role monitor** tab with the same thing: add monitors, change their settings, see each one's members with a quiet-only filter, and export them as a CSV. a server can have up to 10 monitors.
 
-taz only starts tracking when a server's first monitor is added - nothing from before that shows up, so someone who hasn't posted since reads as "nothing since" the day tracking started. once one monitor is on, `check` works for any role, not just the watched ones. all it keeps is the time of each member's latest message in each channel - never what the message said. it's deleted when someone leaves the server, and for everyone once the server's last monitor is removed. members who've turned [data collection](/docs/profile#your-data) off show up as having turned it off, with no activity. the times are in their `/me download-data` file and cleared by `/me delete-data`.
+### the quiet list
+
+give a monitor a `report_channel` and taz posts who's gone quiet there. `report_every` makes it daily, weekly (the default) or monthly, and `report_ping` pings a role with it (the role has to be mentionable, or taz needs Mention Everyone). `/rolemonitor edit stop_report:` turns it off, `stop_ping:` keeps the list but drops the ping.
+
+### acting on quiet members
+
+`when_quiet` decides what taz does once someone has been quiet for the monitor's `quiet_days`:
+
+- **nothing, just list them** - the default.
+- **take the role off.**
+- **swap it for the quiet role** - takes the role off and gives `quiet_role` (an "inactive staff" role, say).
+- **give them the quiet role too** - keeps the role and adds `quiet_role` on top.
+
+and a few options to go with it:
+
+- `exempt_role` - never act on anyone with this role. on `edit`, picking a role that's already on the list takes it off. up to 10.
+- `dm` - DM members when taz changes their roles, saying why (unless they've turned taz's DMs off).
+- `give_back` - when they post again (in the monitor's channel, if it has one), taz undoes it: the role goes back on and the quiet role comes off.
+
+taz checks every hour and changes up to 25 people per monitor each time, so a big role is worked through over a few hours. to keep it from catching the wrong people, taz never acts:
+
+- until it has tracked messages for at least `quiet_days` - a new monitor waits that long before its first change;
+- on someone who joined the server, or was given the role, less than `quiet_days` ago;
+- on members who've turned data collection off, or when it couldn't load the role's full member list.
+
+taz needs Manage Roles, and its own role has to be above both the watched role and the quiet role. staff can only set it to take off or give roles below their own highest role (the server owner can set anything). every change shows up in the audit log as "Role monitor: ..." and in the member role log if that's on, and if the monitor has a report channel, taz posts who it changed there.
+
+taz only starts tracking when a server's first monitor is added - nothing from before that shows up, so someone who hasn't posted since reads as "nothing since" the day tracking started. once one monitor is on, `check` works for any role, not just the watched ones. all it keeps is the time of each member's latest message in each channel - never what the message said - plus, for watched roles, when someone was given the role and whether taz took it off them. it's deleted when someone leaves the server, and for everyone once the server's last monitor is removed. members who've turned [data collection](/docs/profile#your-data) off show up as having turned it off, with no activity. the times are in their `/me download-data` file and cleared by `/me delete-data`.
 
 ## the mod menu
 
