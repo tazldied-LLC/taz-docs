@@ -53,6 +53,7 @@ these are standalone commands - use them directly, no menu required.
 
 ::: commands
 - `/case view|reason|note|delete` - look up a case, fix its reason, leave a private staff note on someone, or delete a case - see [moderation history](#cases).
+- `/rolemonitor check|add|remove|list` - see when everyone with a role last sent a message, and who's gone quiet - see [role monitor](#role-monitor).
 :::
 
 ## moderation history (cases) {#cases}
@@ -117,6 +118,21 @@ a middle ground between a timeout and a ban: instead of silencing someone everyw
 :::
 
 all of the above is on `/mod menu` and the dashboard's moderation page too, jail tab included. jailing and unjailing are ordinary mod actions: both are logged, both show up in `/mod modlogs`, and both can be handed out as a [fake permission](#fake-permissions) without granting anything else.
+
+## role monitor {#role-monitor}
+
+for keeping an eye on a staff team (or any role): who has it, when each of them last sent a message, and who's gone quiet. pick a role, optionally one channel to count (say, your staff chat - otherwise a message anywhere in the server counts, threads included), and how many days without a message makes someone "quiet" (7 by default, up to 365).
+
+::: commands
+- `/rolemonitor add role: channel: quiet_days: report_channel:` - start watching a role. add the same role again with a different channel to watch both. give it a `report_channel` and taz posts a list of who's gone quiet there once a week. needs Manage Server.
+- `/rolemonitor check role: channel: quiet_days: quiet_only: private:` - everyone with the role and when they last sent a message, never-posted and longest-quiet first. `quiet_only` lists just the quiet ones; `quiet_days` overrides the monitor's own for this one look.
+- `/rolemonitor list` - the server's monitors.
+- `/rolemonitor remove role: channel:` - stop watching one. needs Manage Server.
+:::
+
+`check` and `list` are open to anyone with Moderate Members, and the whole command can be handed out as a [fake permission](#fake-permissions). the dashboard's moderation page has a **role monitor** tab with the same thing: add and edit monitors, see each one's members with a quiet-only filter, and export them as a CSV. a server can have up to 10 monitors.
+
+taz only starts tracking when a server's first monitor is added - nothing from before that shows up, so someone who hasn't posted since reads as "nothing since" the day tracking started. once one monitor is on, `check` works for any role, not just the watched ones. all it keeps is the time of each member's latest message in each channel - never what the message said. it's deleted when someone leaves the server, and for everyone once the server's last monitor is removed. members who've turned [data collection](/docs/profile#your-data) off show up as having turned it off, with no activity. the times are in their `/me download-data` file and cleared by `/me delete-data`.
 
 ## the mod menu
 
