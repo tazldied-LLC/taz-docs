@@ -45,22 +45,23 @@ separately: when taz is removed from a server, everything she stored for that se
 taz can also be added to your own discord account instead of a server, from [taz.bot/invite](/invite) ("add to my account"). her fun and utility commands then come with you into DMs, group chats and servers she isn't in:
 
 ::: commands
-- `/pfp`, `/banner`, `/caption`, `/imgfx`, `/gif` - profile pictures, banners and image tools.
+- `/pfp`, `/banner`, `/caption`, `/imgfx`, `/petpet`, `/gif` - profile pictures, banners and image tools.
 - `/cats`, `/dogs`, `/flip`, `/roll`, `/ship` - the classics.
 - `/remindme amount: unit: what:` - a reminder. outside taz's servers it always comes as a DM, since she can't post in that chat.
 - `/me` - your profile and [your data](#your-data), same as anywhere.
 - `/info`, `/help` - `/help` there only lists the commands that work there.
 :::
 
-right-click a message or a person and open **Apps** for three shortcuts. they work in taz's own servers too:
+right-click a message or a person and open **Apps** for four shortcuts. they work in taz's own servers too:
 
 ::: commands
 - **Caption this** (on a message) - puts a caption on the message's image, at the top or bottom.
 - **Remind me about this** (on a message) - DMs you a link to the message later. type how long, like `30m`, `2h`, `3d` or `1w`, and an optional note.
 - **View avatar** (on a person) - shows their avatar, just to you.
+- **Pet** (on a person) - a gif of a hand patting their avatar, same as [`/petpet`](/docs/fun#image-tools).
 :::
 
-`/pfp`, `/banner`, `/caption`, `/imgfx`, `/gif`, `/cats`, `/dogs`, `/flip`, `/roll`, `/ship` and `/info` have a `private:` option, so only you see the reply - handy in someone else's server, where everyone sees it otherwise.
+`/pfp`, `/banner`, `/caption`, `/imgfx`, `/petpet`, `/gif`, `/cats`, `/dogs`, `/flip`, `/roll`, `/ship` and `/info` have a `private:` option, so only you see the reply - handy in someone else's server, where everyone sees it otherwise.
 
 everything else - moderation, levels, counting, tickets and the rest - needs taz in the server itself. in a server that limits outside apps, discord may show her replies only to you.
 
