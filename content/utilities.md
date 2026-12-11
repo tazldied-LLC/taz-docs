@@ -61,10 +61,18 @@ translation is done by an AI language model (Claude Haiku, made by Anthropic). t
 pick a channel and a language, and any message there written in another language gets swapped for a translation. the translation is posted under the sender's own name and avatar, with the original underneath in small text, and the original message is removed. messages already in the channel's language are left alone.
 
 ::: commands
-- `/general autotranslate add channel: language:` - start translating a channel. up to 10 per server.
+- `/general autotranslate add channel: language: style:` - start translating a channel, or change its language or style. up to 10 per server.
 - `/general autotranslate remove channel:` - stop.
 - `/general autotranslate list` - what's set up.
 :::
+
+you can also set these up on the dashboard: general page, **auto-translate channels**.
+
+`style:` picks how the translation shows up:
+
+- **replace the message** - the default, described above.
+- **reply under the message** - the original stays, and taz replies to it with the translation.
+- **reply with an embed** - the same, but in an embed with a dropdown under it. anyone can pick a language there to read that message in it; only they see the result, and it counts like a right-click translate.
 
 a few things can't be carried over to the swapped message, so taz leaves these where they are and replies under them with the translation instead: replies to another message, and messages with files, stickers or a poll. she also needs **Manage Webhooks** and **Manage Messages** in the channel to do the swap - without them she replies instead. once a message is swapped its author can't edit it any more, since it's no longer theirs as far as discord is concerned.
 
