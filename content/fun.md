@@ -99,7 +99,7 @@ captions, filters, head pats, and a compatibility card, all built to work on ani
 ::: commands
 - `/caption text: position: image: user:` - a white caption bar with bold text across the top or bottom of an image or someone's avatar - the classic "screenshot with a caption slapped on it" look.
 - `/imgfx effect: effect2: effect3: image: user:` - grayscale, invert, blur, pixelate, sepia, or deepfry - stack up to 3 at once, applied in the order given.
-- `/petpet user: image: speed:` - a hand pats someone's avatar (or your image) on the head, as a looping gif with a see-through background, ready to save as an emoji. `speed` can be normal, slow or slower. right-click someone and open **Apps** > **Pet** for the same thing.
+- `/petpet user: image: speed:` - a hand pats someone's avatar (or your image) on the head, as a looping gif with a see-through background, ready to save as an emoji. `speed` can be faster, fast, normal, slow or slower. right-click someone and open **Apps** > **Pet** for the same thing.
 - `/ship user1: user2:` - a compatibility card for two members - both avatars, a percent that's always the same for a given pair, and a flavor line that varies each time you run it.
 :::
 
