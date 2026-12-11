@@ -56,6 +56,20 @@ translate a message without leaving discord. it's **off until a server turns it 
 
 translation is done by an AI language model (Claude Haiku, made by Anthropic). taz sends the text of the message you asked about and gets the translation back - that's all it does. it isn't a chatbot, and nothing is sent for messages nobody asked to translate. taz doesn't store the message or the translation, and Anthropic's terms don't let it train on them. while translation is off in a server, nothing from that server is translated or sent anywhere.
 
+### auto-translate channels (taz plus) {#auto-translate}
+
+pick a channel and a language, and any message there written in another language gets swapped for a translation. the translation is posted under the sender's own name and avatar, with the original underneath in small text, and the original message is removed. messages already in the channel's language are left alone.
+
+::: commands
+- `/general autotranslate add channel: language:` - start translating a channel. up to 10 per server.
+- `/general autotranslate remove channel:` - stop.
+- `/general autotranslate list` - what's set up.
+:::
+
+a few things can't be carried over to the swapped message, so taz leaves these where they are and replies under them with the translation instead: replies to another message, and messages with files, stickers or a poll. she also needs **Manage Webhooks** and **Manage Messages** in the channel to do the swap - without them she replies instead. once a message is swapped its author can't edit it any more, since it's no longer theirs as far as discord is concerned.
+
+auto-translate only runs while translation is on for the server and the server has taz plus. every message taz checks in one of these channels counts toward the server's month, including ones that turn out to already be in the right language.
+
 every server gets 1,000 translations a month, and taz plus servers get 30,000. if you've added taz to your own account you also get 100 a month of your own: they're used in DMs and in servers that don't have taz, and they take over in a server whose month has run out. translations in a server with some left never touch your own 100. everything resets on the 1st of the month (UTC). `/general status` shows how many a server has used.
 
 ## vc stats {#vc-stats}
