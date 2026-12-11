@@ -54,7 +54,7 @@ translate a message without leaving discord. it's **off until a server turns it 
 - `/general toggle feature:translation state:on|off` - turns translation on or off for the server. needs Manage Server, Administrator, or an **edit** dashboard grant on general. there's a switch for it on the dashboard's general page too.
 :::
 
-translation is done by an AI language model (Claude Haiku, made by Anthropic). taz sends the text of the message you asked about and gets the translation back - that's all it does. it isn't a chatbot, and nothing is sent for messages nobody asked to translate. taz doesn't store the message or the translation, and Anthropic's terms don't let it train on them. while translation is off in a server, nothing from that server is translated or sent anywhere.
+translation is done by an AI language model (Claude Haiku, made by Anthropic). taz sends the text of the message you asked about and gets the translation back - that's all it does. it isn't a chatbot, and nothing is sent for messages nobody asked to translate (apart from [auto-translate channels](#auto-translate), if a server sets any up). taz doesn't store the message or the translation, and Anthropic's terms don't let it train on them. while translation is off in a server, nothing from that server is translated or sent anywhere.
 
 ### auto-translate channels (taz plus) {#auto-translate}
 
