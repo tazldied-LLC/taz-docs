@@ -51,6 +51,7 @@ translate a message without leaving discord. it's **off until a server turns it 
 ::: commands
 - right-click a message, then **Apps > Translate** - translates it into the language your discord is set to.
 - `/translate text: to:` - translates whatever you type. `to` picks the language; leave it off and it uses the language your discord is set to.
+- `/translate` with nothing in it - shows how many translations you and this server have used this month. your own count is also on [my profile](https://taz.bot/dashboard/me) on the dashboard.
 - `/general toggle feature:translation state:on|off` - turns translation on or off for the server. needs Manage Server, Administrator, or an **edit** dashboard grant on general. there's a switch for it on the dashboard's general page too.
 :::
 
