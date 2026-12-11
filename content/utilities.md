@@ -46,7 +46,7 @@ the embed itself can only be built on the [dashboard](/dashboard) - there's no d
 
 ## translation {#translation}
 
-translate a message without leaving discord. it's **off until a server turns it on**, and only the person who asked sees the result.
+translate a message without leaving discord. it's **on unless a server turns it off**, nothing is translated until someone asks, and only the person who asked sees the result.
 
 ::: commands
 - right-click a message, then **Apps > Translate** - translates it into the language your discord is set to.
