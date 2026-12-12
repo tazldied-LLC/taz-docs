@@ -178,7 +178,7 @@ taz only starts tracking when a server's first monitor is added - nothing from b
 
 everything below lives under `/mod settings`, or the dashboard's moderation page:
 
-- `logging channel: event: category: state:` - set where mod-log embeds get posted and/or turn a specific logged event on or off (bans, kicks, message edits, and 29 others), or a whole category of them at once: messages, members, moderation actions, server/channels/roles, voice, or taz. provide at least one of channel/event/category. the dashboard groups the switches the same way, with one switch per category and an arrow to pick single events. nothing is logged until a channel is set. not to be confused with `/mod modlogs`, which looks up one member's own history instead.
+- `logging channel: event: category: state:` - set where mod-log embeds get posted and/or turn a specific logged event on or off (bans, kicks, message edits, and 37 others), or a whole category of them at once: messages, members, moderation actions, server/channels/roles, voice, or taz. provide at least one of channel/event/category. the dashboard groups the switches the same way, with one switch per category and an arrow to pick single events. nothing is logged until a channel is set. not to be confused with `/mod modlogs`, which looks up one member's own history instead.
 - `prefix` - the text-command prefix (defaults to `t!`), for servers that prefer typing over slash commands.
 - `ticketcategory` / `ticketarchivecategory` / `addsupportrole` / `removesupportrole` - shared setup used by the tickets module too.
 
@@ -186,7 +186,7 @@ edited and deleted messages are logged even when they're old: taz remembers each
 
 the **taz changes** event logs changes to taz's own setup: anything changed with a setup command, a panel button or the dashboard, with who did it, where, and what each setting was before and after. it's on by default.
 
-taz logs everything else discord records too: channel permission changes, every server setting, voice joins, leaves and switches, username, avatar and boost changes, pins, events, stages, integrations, soundboard sounds, discord's own automod, onboarding and anything else in the server's audit log. those have their own events (**voice activity**, **member profile** and **server other**). member profile is off by default, the rest are on. taz needs View Audit Log to see most of this and to say who did it.
+taz logs everything else discord records too: channel permission changes, every server setting, voice joins, leaves and switches, and username, avatar and boost changes. the rest of the server's audit log has its own events, each in the category it fits: **pins** (messages), **discord automod** for its rules and what it blocks (moderation actions), **events** for scheduled events and stages, **integrations** for integrations and app command permissions, **soundboard** and **onboarding** (server/channels/roles), and **voice status** (voice). anything discord records that doesn't fit one of those, including kinds it adds later, goes under **server other**. **member profile** (usernames, avatars and boosts) is off by default, the rest are on. taz needs View Audit Log to see most of this and to say who did it.
 
 the message length limit, the automod bypass role and the nickname placeholder are under `/automod settings` - see [auto-moderation](/docs/auto-moderation#automod-settings).
 
