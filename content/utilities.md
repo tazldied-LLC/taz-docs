@@ -1,9 +1,9 @@
 ---
 title: utilities
-description: the small stuff - browsing commands, looking up a member or the server, ticket transcripts, and posting an embed you built on the dashboard.
+description: the small stuff - browsing commands, looking up a member or the server, translating a message, ticket transcripts, and posting an embed you built on the dashboard.
 order: 9
 icon: fa-toolbox
-card: /help, member and server lookups, ticket transcripts, posting an embed you built on the dashboard, vc stats, and analytics.
+card: /help, member and server lookups, translation, ticket transcripts, posting an embed you built on the dashboard, vc stats, and analytics.
 ---
 
 the small stuff that doesn't belong to a module - browsing commands, looking someone up, pulling a ticket transcript back, posting an embed you built on the dashboard, vc stats, and analytics.
@@ -43,6 +43,43 @@ build an embed on the dashboard's embeds page - title, color, image, fields, foo
 ::: note
 the embed itself can only be built on the [dashboard](/dashboard) - there's no discord-side editor for it, because a twelve-option embed builder crammed into slash-command options would be miserable. posting needs Manage Server, Administrator, or an **edit** dashboard grant on embeds.
 :::
+
+## translation {#translation}
+
+translate a message without leaving discord. it's **off until a server turns it on**, and only the person who asked sees the result.
+
+::: commands
+- right-click a message, then **Apps > Translate** - translates it into the language your discord is set to.
+- `/translate text: to:` - translates whatever you type. `to` picks the language; leave it off and it uses the language your discord is set to.
+- `/translate` with nothing in it - shows how many translations you and this server have used this month. your own count is also on [my profile](https://taz.bot/dashboard/me) on the dashboard.
+- `/general toggle feature:translation state:on|off` - turns translation on or off for the server. needs Manage Server, Administrator, or an **edit** dashboard grant on general. there's a switch for it on the dashboard's general page too.
+:::
+
+translation is done by an AI language model (Claude Haiku, made by Anthropic). taz sends the text of the message you asked about and gets the translation back - that's all it does. it isn't a chatbot, and nothing is sent for messages nobody asked to translate (apart from [auto-translate channels](#auto-translate), if a server sets any up). taz doesn't store the message or the translation, and Anthropic's terms don't let it train on them. while translation is off in a server, nothing from that server is translated or sent anywhere.
+
+### auto-translate channels {#auto-translate}
+
+pick a channel and a language, and any message there written in another language gets swapped for a translation. the translation is posted under the sender's own name and avatar, with the original underneath in small text, and the original message is removed. messages already in the channel's language are left alone.
+
+::: commands
+- `/general autotranslate add channel: language: style:` - start translating a channel, or change its language or style. free servers get 1 channel, taz plus servers as many as they want.
+- `/general autotranslate remove channel:` - stop.
+- `/general autotranslate list` - what's set up.
+:::
+
+you can also set these up on the dashboard: general page, **auto-translate channels**.
+
+`style:` picks how the translation shows up:
+
+- **replace the message** - the default, described above.
+- **reply under the message** - the original stays, and taz replies to it with the translation.
+- **reply with an embed** - the same, but in an embed with a dropdown under it. anyone can pick a language there to read that message in it; only they see the result, and it counts like a right-click translate.
+
+a few things can't be carried over to the swapped message, so taz leaves these where they are and replies under them with the translation instead: messages with files, stickers or a poll, and forwarded messages. a reply to another message is swapped like any other, with a small line on top that links to the message it answers. she also needs **Manage Webhooks** and **Manage Messages** in the channel to do the swap - without them she replies instead. once a message is swapped its author can't edit it any more, since it's no longer theirs as far as discord is concerned.
+
+auto-translate only runs while translation is on for the server. if a server with several channels loses taz plus, they all stay set up but only the one added first keeps being translated. every message taz checks in one of these channels counts toward the server's month, including ones that turn out to already be in the right language.
+
+every server gets 1,000 translations a month, and taz plus servers get 30,000. if you've added taz to your own account you also get 100 a month of your own: they're used in DMs and in servers that don't have taz, and they take over in a server whose month has run out. translations in a server with some left never touch your own 100. everything resets on the 1st of the month (UTC). `/general status` shows how many a server has used.
 
 ## vc stats {#vc-stats}
 

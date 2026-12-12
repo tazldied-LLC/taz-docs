@@ -121,17 +121,19 @@ all of the above is on `/mod menu` and the dashboard's moderation page too, jail
 
 ## role monitor {#role-monitor}
 
-for keeping an eye on a staff team (or any role): who has it, when each of them last sent a message, and who's gone quiet. pick a role, optionally one channel to count (say, your staff chat - otherwise a message anywhere in the server counts, threads included), and how many days without a message makes someone "quiet" (7 by default, up to 365).
+for keeping an eye on a staff team (or any role): who has it, when each of them last sent a message, and who's gone quiet. pick a role, optionally the channels to count (say, your staff chat - otherwise a message anywhere in the server counts; threads count toward their channel), and how many days without a message makes someone "quiet" (7 by default, up to 365).
 
 ::: commands
-- `/rolemonitor add role: channel: quiet_days:` - start watching a role. add the same role again with a different channel to watch both. it also takes every setting below. needs Manage Server.
-- `/rolemonitor edit role: channel:` - change a monitor's settings. only the options you pick change; the rest stay as they are. needs Manage Server.
+- `/rolemonitor add role: channel: quiet_days:` - start watching a role, in one channel or anywhere. it also takes every setting below. needs Manage Server.
+- `/rolemonitor edit role: channel:` - change a monitor's settings. only the options you pick change; the rest stay as they are. `count_in:` adds a channel to the ones it counts (pick one it already counts to take it off), up to 10, and `count_anywhere:` goes back to the whole server. `channel:` is only needed when the role has more than one monitor: pick any channel the one you mean counts. needs Manage Server.
 - `/rolemonitor check role: channel: quiet_days: quiet_only: private:` - everyone with the role and when they last sent a message, never-posted and longest-quiet first. `quiet_only` lists just the quiet ones; `quiet_days` overrides the monitor's own for this one look.
 - `/rolemonitor list` - the server's monitors and how each is set up.
-- `/rolemonitor remove role: channel:` - stop watching one. needs Manage Server.
+- `/rolemonitor remove role: channel:` - stop watching one (`channel:` works the same as on `edit`). needs Manage Server.
 :::
 
-`check` and `list` are open to anyone with Moderate Members, and the whole command can be handed out as a [fake permission](#fake-permissions). the dashboard's moderation page has a **role monitor** tab with the same thing: add monitors, change their settings, see each one's members with a quiet-only filter, and export them as a CSV. a server can have up to 10 monitors.
+`check` and `list` are open to anyone with Moderate Members, and the whole command can be handed out as a [fake permission](#fake-permissions). the dashboard's moderation page has a **role monitor** tab with the same thing: add monitors, change their settings and channels, see each one's members with a quiet-only filter, and export them as a CSV. a server can have up to 10 monitors, or as many as it wants with [taz Plus](/plus).
+
+changing a monitor's channels doesn't start it over: taz keeps track of every channel while the server has a monitor, so a channel you add counts messages from before you added it.
 
 ### the quiet list
 
@@ -150,7 +152,7 @@ and a few options to go with it:
 
 - `exempt_role` - never act on anyone with this role. on `edit`, picking a role that's already on the list takes it off. up to 10.
 - `dm` - DM members when taz changes their roles, saying why (unless they've turned taz's DMs off).
-- `give_back` - when they post again (in the monitor's channel, if it has one), taz undoes it: the role goes back on and the quiet role comes off.
+- `give_back` - when they post again (in one of the monitor's channels, if it has any), taz undoes it: the role goes back on and the quiet role comes off.
 
 taz checks every hour and changes up to 25 people per monitor each time, so a big role is worked through over a few hours. to keep it from catching the wrong people, taz never acts:
 
