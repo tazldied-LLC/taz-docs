@@ -10,7 +10,7 @@ counting channels with strikes and bans, image tools, birthday announcements, a 
 
 ## counting {#counting}
 
-members count up together, one number per message, one person - get the number wrong and it's a strike, and posting twice in a row gets your number removed. a server can run several independent counting channels at once, each its own separate game - trailing chatter or an emoji after a valid number (`"52 lol"`) doesn't break it, taz just reads the leading number.
+members count up together, one number per message, one person - get the number wrong and it's a strike, and posting twice in a row gets your number removed. a server can run several independent counting channels at once, each its own separate game - trailing chatter or an emoji after a valid number (`"52 lol"`) doesn't break it, taz just reads the leading number. anything that's more than a bare number or sum goes through [auto-moderation](/docs/auto-moderation) like a message anywhere else, so `"52"` plus a filtered word or an invite link is removed and doesn't count.
 
 ::: commands
 - `/counting add channel: ban_role:` - adds a counting channel. free servers get 3, taz plus is unlimited.
