@@ -178,9 +178,13 @@ taz only starts tracking when a server's first monitor is added - nothing from b
 
 everything below lives under `/mod settings`, or the dashboard's moderation page:
 
-- `logging channel: event: state:` - set where mod-log embeds get posted and/or turn a specific logged event on or off (bans, kicks, message edits, and 22 others) - provide at least one of channel/event. nothing is logged until a channel is set. not to be confused with `/mod modlogs`, which looks up one member's own history instead.
+- `logging channel: event: state:` - set where mod-log embeds get posted and/or turn a specific logged event on or off (bans, kicks, message edits, and 26 others) - provide at least one of channel/event. nothing is logged until a channel is set. not to be confused with `/mod modlogs`, which looks up one member's own history instead.
 - `prefix` - the text-command prefix (defaults to `t!`), for servers that prefer typing over slash commands.
 - `ticketcategory` / `ticketarchivecategory` / `addsupportrole` / `removesupportrole` - shared setup used by the tickets module too.
+
+edited and deleted messages are logged even when they're old: taz remembers each message's text for a day (in memory, never saved), so the log can still show what it said. a delete of anything older, or from before taz last restarted, still gets logged, just without the text. when a lot happens at once, like a raid, taz bundles up to 10 log entries into one message so they don't pile up and arrive late.
+
+the **taz changes** event logs changes to taz's own setup: anything changed with a setup command, a panel button or the dashboard, with who did it, where, and what each setting was before and after. it's on by default.
 
 the message length limit, the automod bypass role and the nickname placeholder are under `/automod settings` - see [auto-moderation](/docs/auto-moderation#automod-settings).
 
