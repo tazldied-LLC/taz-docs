@@ -35,7 +35,7 @@ every list checks nicknames as well as messages, unless you turn that off for it
 :::
 
 ::: note
-uploaded gifs aren't links, so the domain list can't catch them. turn on **block gif uploads** (`/automod linkfilter toggle check:block gif uploads`, or the link filter panel on the dashboard) and pick the roles that can still upload them with `/automod exempt filter:gif uploads role:` or the "can upload gifs" picker. other image uploads aren't affected.
+to get rid of gifs, turn on **block gifs** (`/automod linkfilter toggle check:block gifs`, or the link filter panel on the dashboard). it deletes gifs from discord's gif picker, gif links and uploaded .gif files, even though tenor and klipy are on the allowed list by default. pick the roles that can still post them with `/automod exempt filter:gifs role:` or the "can post gifs" picker. other image uploads aren't affected.
 :::
 
 ::: note
@@ -53,15 +53,15 @@ discord invite links get their own role exemption, separate from the domain allo
 
 ## what happens on a catch {#on-a-catch}
 
-every filter above, plus the message length limit, safeguards and gif uploads, deletes the message. on top of that, each one has its own settings for what else happens and where it doesn't apply: whether it warns (which counts toward the [warn ladder](#warn-ladder)), a timeout, a message to the member (like "gifs unlock at level 20"), and channels, categories or roles it skips. a category covers every channel in it, and threads follow their channel.
+every filter above, plus the message length limit, safeguards and gifs, deletes the message. on top of that, each one has its own settings for what else happens and where it doesn't apply: whether it warns (which counts toward the [warn ladder](#warn-ladder)), a timeout, a message to the member (like "gifs unlock at level 20"), and channels, categories or roles it skips. a category covers every channel in it, and threads follow their channel.
 
-out of the box, invites, malicious links, mass mentions, link floods and repeated messages warn; links not on the allowed list, gif uploads, safeguards and the length limit just delete. a repeated message is deleted every time, but only warned or timed out once it hits the repeat count. if a catch both times out and warns, the timeout happens first, so a warn ladder punishment for that same warn wins.
+out of the box, invites, malicious links, mass mentions, link floods and repeated messages warn; links not on the allowed list, gifs, safeguards and the length limit just delete. a repeated message is deleted every time, but only warned or timed out once it hits the repeat count. if a catch both times out and warns, the timeout happens first, so a warn ladder punishment for that same warn wins.
 
 ::: commands
 - `/automod status [filter:]` - what every filter (or one filter) does on a catch, and where it's skipped.
 - `/automod punish filter: warn: timeout_amount: timeout_unit:` - turn the warn on or off, and set a timeout. a timeout of 0 turns it off; discord caps timeouts at 28 days.
 - `/automod message filter: text: off:` - what taz tells the member. `off:` posts nothing, and leaving both out goes back to the default. `{limit}` in the length limit's message becomes your character limit.
-- `/automod exempt | unexempt filter: channel: role:` - skip a filter in a channel or category, or for a role. for invites, the length limit and gif uploads, the role goes on that feature's own role list.
+- `/automod exempt | unexempt filter: channel: role:` - skip a filter in a channel or category, or for a role. for invites, the length limit and gifs, the role goes on that feature's own role list.
 - `/automod reset filter:` - put a filter back to its defaults.
 :::
 
