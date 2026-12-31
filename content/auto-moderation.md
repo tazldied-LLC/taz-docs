@@ -36,7 +36,7 @@ every list checks nicknames as well as messages, unless you turn that off for it
 :::
 
 ::: note
-to get rid of gifs, turn on **block gifs** (`/automod linkfilter toggle check:block gifs`, or the link filter panel on the dashboard). it deletes gifs from discord's gif picker, gif links and uploaded .gif files, even though tenor and klipy are on the allowed list by default. pick the roles that can still post them with `/automod exempt filter:gifs role:` or the "can post gifs" picker. other image uploads aren't affected.
+to get rid of gifs, turn on **block gifs** (`/automod linkfilter toggle check:block gifs`, or the link filter panel on the dashboard). it deletes gifs from discord's gif picker, gif links and uploaded .gif files, even though tenor and klipy are on the allowed list by default. pick the roles that can still post them with `/automod exempt filter:gifs role:` or the "can post gifs" picker. those roles can post every kind of gif, even when all links are restricted and tenor or klipy aren't on the allowed list, so "no gifs until level 20" is just this switch plus your level 20 role. a role with tenor or klipy as a role-specific domain keeps those gifs too. admins and mod bypass roles skip auto-moderation, so they can always post gifs. other image uploads aren't affected.
 :::
 
 ::: note
