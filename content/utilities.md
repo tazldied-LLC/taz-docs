@@ -81,7 +81,7 @@ auto-moderation covers these channels too. a message goes through your filters f
 
 auto-translate only runs while translation is on for the server. if a server with several channels loses taz plus, they all stay set up but only the one added first keeps being translated. every message taz checks in one of these channels counts toward the server's month, including ones that turn out to already be in the right language.
 
-every server gets 1,000 translations a month, and taz plus servers get 30,000. if you've added taz to your own account you also get 100 a month of your own: they're used in DMs and in servers that don't have taz, and they take over in a server whose month has run out. translations in a server with some left never touch your own 100. everything resets on the 1st of the month (UTC). `/general status` shows how many a server has used.
+every server gets 1,000 translations a month, and taz plus servers get 50,000. if you've added taz to your own account you also get 100 a month of your own: they're used in DMs and in servers that don't have taz, and they take over in a server whose month has run out. translations in a server with some left never touch your own 100. everything resets on the 1st of the month (UTC). `/general status` shows how many a server has used.
 
 ## vc stats {#vc-stats}
 
