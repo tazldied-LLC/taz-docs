@@ -23,7 +23,8 @@ everything below lives under `/level settings`, the dashboard's leveling page, o
 
 ::: commands
 - `channel` / `clearchannel` - where level-up announcements post - optional. with no channel set, taz posts in whichever channel the member actually leveled up in, instead of staying silent.
-- level-up message (dashboard only) - customize what's posted on level-up - plain text, a full embed, or a dedicated "level up" image card styled like the rank card (not a copy of `/rank`'s card - built around the old->new level transition instead). text supports `{user}`/`{username}`/`{server}`/`{memberCount}` plus `{level}`/`{oldLevel}`/`{newLevel}`.
+- `/messages edit message:level-up message` - customize what's posted on level-up - plain text, a full embed, or a dedicated "level up" image card styled like the rank card (not a copy of `/rank`'s card - built around the old->new level transition instead). text supports `{user}`/`{username}`/`{server}`/`{memberCount}` plus `{level}`/`{oldLevel}`/`{newLevel}`. see [message styles](/docs/customization#message-styles).
+- `xpexempt action: role: user:` - roles and members that never earn xp ("XP exemptions" on the dashboard).
 - `curve` / `xppermessage` - how much xp a message earns (7-15 by default, up to 1,000 before boosts), and how the level curve scales.
 - `rolestackmode mode: roles:` - whether roles stack or replace the previous tier. `roles` picks level roles (the default), prestige roles or voice roles, so each can work differently.
 - `prestige` - the level required to prestige. unset means prestige is disabled - there's no sane default.

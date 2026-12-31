@@ -22,13 +22,14 @@ every list checks nicknames as well as messages, unless you turn that off for it
 - `/automod wordlist create` - start a new filter category.
 - `/automod wordlist config` - add or remove phrases, switch a list on or off, or set whether it checks nicknames.
 - `/automod wordlist list` - see every category and what's in it.
+- `/automod wordlist safeguard check: state:` - turn a built-in pattern on or off: email addresses, phone numbers, IP addresses, repeated characters, or zalgo text.
 - `/automod wordlist exempt | unexempt key: channel: role:` - skip one list for messages in a channel (or a whole category) or from a role, like profanity in an 18+ channel, while your other lists still apply there. this doesn't change which nicknames are checked. on the dashboard it's in the list's own settings.
 :::
 
 ## spam & link filters
 
 ::: commands
-- `/automod spamfilter massmention state: threshold: bots:` - catches messages pinging too many people at once. each user and each role counts as one mention, roles on the pingable list don't count, and @everyone/@here always trips it. pinging a bot (taz included) or a bot's own role doesn't count either; `bots:count bots` makes other bots count again (on the dashboard, turn off "don't count bots").
+- `/automod spamfilter massmention state: threshold: bots: add_pingable_role: remove_pingable_role:` - catches messages pinging too many people at once. each user and each role counts as one mention, roles on the pingable list don't count, and @everyone/@here always trips it. pinging a bot (taz included) or a bot's own role doesn't count either; `bots:count bots` makes other bots count again (on the dashboard, turn off "don't count bots").
 - `/automod spamfilter linkflood` - catches a burst of links posted too quickly.
 - `/automod spamfilter repeat` - catches the same message spammed repeatedly.
 - `/automod linkfilter toggle|adddomain|removedomain|addroledomain|removeroledomain` - blocks links outright, with an allowlist for approved domains - and per-role domain allowances on top of the global list.
@@ -96,7 +97,7 @@ the dashboard's moderation page builds the same ladder as a list - add a step, p
 
 ## when warns fall off
 
-only warns that haven't fallen off count toward the ladder. by default a warn falls off 30 days after it's given; change that (or set it to never) on the dashboard's **warns** tab. the new length applies to warns given from then on.
+only warns that haven't fallen off count toward the ladder. by default a warn falls off 30 days after it's given; change that (or set it to never) with `/mod warnladder expiry days:` (`0` is never) or on the dashboard's **warns** tab. the new length applies to warns given from then on.
 
 staff can also change a single warn on the warns tab: click "falls off" on it to put it back on the server default, make it never fall off, set it to a number of days from now, or remove just that warn.
 
