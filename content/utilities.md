@@ -40,6 +40,14 @@ build an embed on the dashboard's embeds page - title, color, image, fields, foo
 - `/embed post key: channel:` - posts a saved embed. `key` autocompletes from what you've built, and `channel` defaults to the one you're in.
 :::
 
+### posting as someone else {#embed-webhook}
+
+an embed doesn't have to come from taz. give it a **name** (and a **picture link**, if you want one) under "post as" on the embeds page, and it's posted through a webhook under that name instead - "tmsg staff", your server's mascot, whatever fits. with no picture, it uses the server icon. leave the name empty and taz posts it herself.
+
+- taz needs **Manage Webhooks** in the channel to post this way. she makes one webhook per channel and reuses it.
+- editing the embed on the dashboard still updates the posted message. a new name or picture only shows on the next post, because discord keeps a message's name and picture from when it was sent.
+- works in threads too, through the parent channel's webhook.
+
 ::: note
 the embed itself can only be built on the [dashboard](/dashboard) - there's no discord-side editor for it, because a twelve-option embed builder crammed into slash-command options would be miserable. posting needs Manage Server, Administrator, or an **edit** dashboard grant on embeds.
 :::
