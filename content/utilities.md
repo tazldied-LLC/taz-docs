@@ -11,7 +11,7 @@ the small stuff that doesn't belong to a module - browsing commands, looking som
 ## lookups {#lookups}
 
 ::: commands
-- `/help` - browse every command taz has, by category, without leaving discord. posted publicly rather than just to you, so it's useful to point someone at - the dropdowns only respond to whoever ran it, and stop after five minutes.
+- `/help` - browse every command taz has, by category, without leaving discord. pick a category, then a command to see its subcommands or options (long ones are split into pages), or press **search** and type a name or a word like "xp". posted publicly rather than just to you, so it's useful to point someone at - the menu only responds to whoever ran it, and stops after five minutes without a click.
 - `/whois user:` - a member's ID, when their account was made, when they joined this server, their nickname, badges, roles, and how long they've been boosting. defaults to you. works on someone who isn't in the server, too - it just says so.
 - `/serverinfo` - a snapshot of the server: owner, creation date, member count, boost tier and count, roles, and how many text and voice channels there are.
 - `/info` - taz's own version and uptime, and how many servers and users she's currently across.
