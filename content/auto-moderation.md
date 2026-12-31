@@ -22,20 +22,21 @@ every list checks nicknames as well as messages, unless you turn that off for it
 - `/automod wordlist create` - start a new filter category.
 - `/automod wordlist config` - add or remove phrases, switch a list on or off, or set whether it checks nicknames.
 - `/automod wordlist list` - see every category and what's in it.
+- `/automod wordlist safeguard check: state:` - turn a built-in pattern on or off: email addresses, phone numbers, IP addresses, repeated characters, or zalgo text.
 - `/automod wordlist exempt | unexempt key: channel: role:` - skip one list for messages in a channel (or a whole category) or from a role, like profanity in an 18+ channel, while your other lists still apply there. this doesn't change which nicknames are checked. on the dashboard it's in the list's own settings.
 :::
 
 ## spam & link filters
 
 ::: commands
-- `/automod spamfilter massmention state: threshold: bots:` - catches messages pinging too many people at once. each user and each role counts as one mention, roles on the pingable list don't count, and @everyone/@here always trips it. pinging a bot (taz included) or a bot's own role doesn't count either; `bots:count bots` makes other bots count again (on the dashboard, turn off "don't count bots").
+- `/automod spamfilter massmention state: threshold: bots: add_pingable_role: remove_pingable_role:` - catches messages pinging too many people at once. each user and each role counts as one mention, roles on the pingable list don't count, and @everyone/@here always trips it. pinging a bot (taz included) or a bot's own role doesn't count either; `bots:count bots` makes other bots count again (on the dashboard, turn off "don't count bots").
 - `/automod spamfilter linkflood` - catches a burst of links posted too quickly.
 - `/automod spamfilter repeat` - catches the same message spammed repeatedly.
 - `/automod linkfilter toggle|adddomain|removedomain|addroledomain|removeroledomain` - blocks links outright, with an allowlist for approved domains - and per-role domain allowances on top of the global list.
 :::
 
 ::: note
-uploaded gifs aren't links, so the domain list can't catch them. turn on **block gif uploads** (`/automod linkfilter toggle check:block gif uploads`, or the link filter panel on the dashboard) and pick the roles that can still upload them with `/automod exempt filter:gif uploads role:` or the "can upload gifs" picker. other image uploads aren't affected.
+to get rid of gifs, turn on **block gifs** (`/automod linkfilter toggle check:block gifs`, or the link filter panel on the dashboard). it deletes gifs from discord's gif picker, gif links and uploaded .gif files, even though tenor and klipy are on the allowed list by default. pick the roles that can still post them with `/automod exempt filter:gifs role:` or the "can post gifs" picker. those roles can post every kind of gif, even when all links are restricted and tenor or klipy aren't on the allowed list, so "no gifs until level 20" is just this switch plus your level 20 role. a role with tenor or klipy as a role-specific domain keeps those gifs too. admins and mod bypass roles skip auto-moderation, so they can always post gifs. other image uploads aren't affected.
 :::
 
 ::: note
@@ -53,15 +54,15 @@ discord invite links get their own role exemption, separate from the domain allo
 
 ## what happens on a catch {#on-a-catch}
 
-every filter above, plus the message length limit, safeguards and gif uploads, deletes the message. on top of that, each one has its own settings for what else happens and where it doesn't apply: whether it warns (which counts toward the [warn ladder](#warn-ladder)), a timeout, a message to the member (like "gifs unlock at level 20"), and channels, categories or roles it skips. a category covers every channel in it, and threads follow their channel.
+every filter above, plus the message length limit, safeguards and gifs, deletes the message. on top of that, each one has its own settings for what else happens and where it doesn't apply: whether it warns (which counts toward the [warn ladder](#warn-ladder)), a timeout, a message to the member (like "gifs unlock at level 20"), and channels, categories or roles it skips. a category covers every channel in it, and threads follow their channel.
 
-out of the box, invites, malicious links, mass mentions, link floods and repeated messages warn; links not on the allowed list, gif uploads, safeguards and the length limit just delete. a repeated message is deleted every time, but only warned or timed out once it hits the repeat count. if a catch both times out and warns, the timeout happens first, so a warn ladder punishment for that same warn wins.
+out of the box, invites, malicious links, mass mentions, link floods and repeated messages warn; links not on the allowed list, gifs, safeguards and the length limit just delete. a repeated message is deleted every time, but only warned or timed out once it hits the repeat count. if a catch both times out and warns, the timeout happens first, so a warn ladder punishment for that same warn wins.
 
 ::: commands
 - `/automod status [filter:]` - what every filter (or one filter) does on a catch, and where it's skipped.
 - `/automod punish filter: warn: timeout_amount: timeout_unit:` - turn the warn on or off, and set a timeout. a timeout of 0 turns it off; discord caps timeouts at 28 days.
 - `/automod message filter: text: off:` - what taz tells the member. `off:` posts nothing, and leaving both out goes back to the default. `{limit}` in the length limit's message becomes your character limit.
-- `/automod exempt | unexempt filter: channel: role:` - skip a filter in a channel or category, or for a role. for invites, the length limit and gif uploads, the role goes on that feature's own role list.
+- `/automod exempt | unexempt filter: channel: role:` - skip a filter in a channel or category, or for a role. for invites, the length limit and gifs, the role goes on that feature's own role list.
 - `/automod reset filter:` - put a filter back to its defaults.
 :::
 
@@ -96,7 +97,7 @@ the dashboard's moderation page builds the same ladder as a list - add a step, p
 
 ## when warns fall off
 
-only warns that haven't fallen off count toward the ladder. by default a warn falls off 30 days after it's given; change that (or set it to never) on the dashboard's **warns** tab. the new length applies to warns given from then on.
+only warns that haven't fallen off count toward the ladder. by default a warn falls off 30 days after it's given; change that (or set it to never) with `/mod warnladder expiry days:` (`0` is never) or on the dashboard's **warns** tab. the new length applies to warns given from then on.
 
 staff can also change a single warn on the warns tab: click "falls off" on it to put it back on the server default, make it never fall off, set it to a number of days from now, or remove just that warn.
 

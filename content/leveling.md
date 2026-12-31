@@ -14,6 +14,7 @@ every message earns xp, level roles unlock automatically, and boosters climb fas
 - `/rank` - your level, rank, and progress to next level, rendered as an image card.
 - `/leaderboard` (or `/lb`) - the server's top members by level/xp.
 - `/prestige` - reset your level and xp for a permanent prestige tier, once you reach the required level. destructive and irreversible - asks for confirmation first.
+- `/vote` - vote for taz on top.gg for 1.5x xp for 12 hours. see [vote rewards](#voting).
 :::
 
 ## setup
@@ -22,7 +23,8 @@ everything below lives under `/level settings`, the dashboard's leveling page, o
 
 ::: commands
 - `channel` / `clearchannel` - where level-up announcements post - optional. with no channel set, taz posts in whichever channel the member actually leveled up in, instead of staying silent.
-- level-up message (dashboard only) - customize what's posted on level-up - plain text, a full embed, or a dedicated "level up" image card styled like the rank card (not a copy of `/rank`'s card - built around the old->new level transition instead). text supports `{user}`/`{username}`/`{server}`/`{memberCount}` plus `{level}`/`{oldLevel}`/`{newLevel}`.
+- `/messages edit message:level-up message` - customize what's posted on level-up - plain text, a full embed, or a dedicated "level up" image card styled like the rank card (not a copy of `/rank`'s card - built around the old->new level transition instead). text supports `{user}`/`{username}`/`{server}`/`{memberCount}` plus `{level}`/`{oldLevel}`/`{newLevel}`. see [message styles](/docs/customization#message-styles).
+- `xpexempt action: role: user:` - roles and members that never earn xp ("XP exemptions" on the dashboard).
 - `curve` / `xppermessage` - how much xp a message earns (7-15 by default, up to 1,000 before boosts), and how the level curve scales.
 - `rolestackmode mode: roles:` - whether roles stack or replace the previous tier. `roles` picks level roles (the default), prestige roles or voice roles, so each can work differently.
 - `prestige` - the level required to prestige. unset means prestige is disabled - there's no sane default.
@@ -110,6 +112,14 @@ the file names channels and roles by their discord ids, so when you load it into
 - `/level settings topranker` / `cleartopranker` - a role that auto-grants to whoever currently tops the server's own level leaderboard, and gets taken away the moment someone else overtakes them - a single, always-current crown rather than a cumulative level role.
 - `/level ignoreprefix add|remove|list` - register another bot's command prefix (e.g. `.` for Dyno, `g!` for a giveaway bot) so a member typing a command *at* that bot doesn't earn xp for it - taz can't otherwise tell that message apart from a real one.
 :::
+
+## vote rewards {#voting}
+
+anyone can vote for taz on top.gg every 12 hours. `/vote` has the link, when you can vote again, how many times you've voted and your streak (a streak keeps going as long as you vote again within a day of being able to). press "remind me" there and taz DMs you whenever you can vote again.
+
+for 12 hours after voting, a member earns 1.5x xp from messages and voice in every server with leveling on. it multiplies with booster roles and boosted channels (still topping out at 100x), and a booster role set to `0` still earns nothing. the boosted xp counts toward the [daily xp cap](#daily-cap) like any other.
+
+on the dashboard's leveling page, under "vote rewards", you can also pick a voter role: taz gives it to members who vote and takes it off when their 12 hours are up. taz plus servers can turn vote rewards off there, which stops both the xp boost and the voter role.
 
 ## prestige roles & voice roles {#milestone-roles}
 

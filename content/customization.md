@@ -28,7 +28,19 @@ a new avatar or banner is checked against taz's image rules before it's saved: n
 
 bots that join or leave are skipped by default. turn on "welcome bots too" or "announce bots too" with `/general toggle`, in `/general menu`, or on the dashboard if you want them announced as well.
 
-both support `{user}`, `{username}`, `{server}`, and `{memberCount}` placeholders, and can be sent as plain text or a full embed (title, color, image, fields) - the embed builder is dashboard-only. in any message box on the dashboard, typing `@` opens a dropdown of your roles (plus `@everyone` and `@here`) and `#` one of your channels, and the mention is inserted wherever your cursor is. `/general menu` has its own welcome/leave screens too, each with a "create a channel for this" button next to the channel picker - the dashboard's welcome/leave channel pickers have the same button.
+both support `{user}`, `{username}`, `{server}`, and `{memberCount}` placeholders, and can be sent as plain text or a full embed (title, color, image, fields) - see [message styles](#message-styles). in any message box on the dashboard, typing `@` opens a dropdown of your roles (plus `@everyone` and `@here`) and `#` one of your channels, and the mention is inserted wherever your cursor is. `/general menu` has its own welcome/leave screens too, each with a "create a channel for this" button next to the channel picker - the dashboard's welcome/leave channel pickers have the same button.
+
+## message styles {#message-styles}
+
+the welcome, leave, birthday and level-up messages can each be plain text or a full embed, and the level-up message can also be a "level up" image card. set them up on the dashboard, or with `/messages`:
+
+::: commands
+- `/messages edit message: text: style: title: color: image: thumbnail: footer: author: timestamp:` - change the text, the style, and any part of the embed. type `none` in a box to clear that part. taz shows you how it looks after each change.
+- `/messages preview message:` - see how a message looks right now, with you as the member.
+- `/messages reset message:` - clear the embed styling, keeping the text and the style.
+:::
+
+embed fields are dashboard-only. editing the welcome or leave message needs access to general settings, birthdays need fun, and the level-up message needs leveling.
 
 ## sticky messages {#sticky-messages}
 
@@ -68,7 +80,7 @@ these live under their own command rather than `/general`, alongside youtube not
 - `/general autoresponse remove | list` - delete one, or see every auto-response in this server.
 :::
 
-a phrase matches as a whole word, so "hi" doesn't fire on "this". the reply takes the same `{user}`, `{username}`, `{server}` and `{memberCount}` placeholders as everything else here. free servers get 10, taz plus is unlimited - and the dashboard's auto-responses section can exempt specific members or roles from them - nobody is exempt by default, Administrator and mod-bypass roles included.
+a phrase matches as a whole word, so "hi" doesn't fire on "this". the reply takes the same `{user}`, `{username}`, `{server}` and `{memberCount}` placeholders as everything else here. free servers get 10, taz plus is unlimited - and `/general autoresponse exempt` (or the dashboard's auto-responses section) can exempt specific members or roles from them - nobody is exempt by default, Administrator and mod-bypass roles included.
 
 ## custom commands {#custom-commands}
 

@@ -11,7 +11,7 @@ the small stuff that doesn't belong to a module - browsing commands, looking som
 ## lookups {#lookups}
 
 ::: commands
-- `/help` - browse every command taz has, by category, without leaving discord. posted publicly rather than just to you, so it's useful to point someone at - the dropdowns only respond to whoever ran it, and stop after five minutes.
+- `/help` - browse every command taz has, by category, without leaving discord. pick a category, then a command to see its subcommands or options (long ones are split into pages), or press **search** and type a name or a word like "xp". posted publicly rather than just to you, so it's useful to point someone at - the menu only responds to whoever ran it, and stops after five minutes without a click.
 - `/whois user:` - a member's ID, when their account was made, when they joined this server, their nickname, badges, roles, and how long they've been boosting. defaults to you. works on someone who isn't in the server, too - it just says so.
 - `/serverinfo` - a snapshot of the server: owner, creation date, member count, boost tier and count, roles, and how many text and voice channels there are.
 - `/info` - taz's own version and uptime, and how many servers and users she's currently across.
@@ -39,6 +39,15 @@ build an embed on the dashboard's embeds page - title, color, image, fields, foo
 ::: commands
 - `/embed post key: channel:` - posts a saved embed. `key` autocompletes from what you've built, and `channel` defaults to the one you're in.
 :::
+
+### posting as someone else {#embed-webhook}
+
+an embed doesn't have to come from taz. turn on **send through a webhook** for it on the embeds page, give it a **name** and a **profile picture**, and it's posted under those instead - "tmsg staff", your server's mascot, whatever fits. the picture can be uploaded (png, jpg, gif or webp, up to 8 MB) or a link. leave the name empty and it uses the server's name; leave the picture empty and it uses the server icon. turn the switch off and taz posts it herself again, with the name and picture kept for later.
+
+- taz needs **Manage Webhooks** in the channel to post this way. she makes one webhook per channel for embeds and reuses it.
+- pictures are checked against taz's image rules before they're saved, the same as her own avatar.
+- editing the embed on the dashboard still updates the posted message. a new name or picture only shows on the next post, because discord keeps a message's name and picture from when it was sent.
+- works in threads too, through the parent channel's webhook.
 
 ::: note
 the embed itself can only be built on the [dashboard](/dashboard) - there's no discord-side editor for it, because a twelve-option embed builder crammed into slash-command options would be miserable. posting needs Manage Server, Administrator, or an **edit** dashboard grant on embeds.
@@ -81,7 +90,7 @@ auto-moderation covers these channels too. a message goes through your filters f
 
 auto-translate only runs while translation is on for the server. if a server with several channels loses taz plus, they all stay set up but only the one added first keeps being translated. every message taz checks in one of these channels counts toward the server's month, including ones that turn out to already be in the right language.
 
-every server gets 1,000 translations a month, and taz plus servers get 30,000. if you've added taz to your own account you also get 100 a month of your own: they're used in DMs and in servers that don't have taz, and they take over in a server whose month has run out. translations in a server with some left never touch your own 100. everything resets on the 1st of the month (UTC). `/general status` shows how many a server has used.
+every server gets 1,000 translations a month, and taz plus servers get 50,000. if you've added taz to your own account you also get 100 a month of your own: they're used in DMs and in servers that don't have taz, and they take over in a server whose month has run out. translations in a server with some left never touch your own 100. everything resets on the 1st of the month (UTC). `/general status` shows how many a server has used.
 
 ## vc stats {#vc-stats}
 

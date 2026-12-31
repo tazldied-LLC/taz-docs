@@ -111,7 +111,7 @@ members set their own birthday on [`/me`](/docs/profile) - a cross-server profil
 
 ::: commands
 - `/birthday channel:` / `clearchannel` - where (and whether) birthday announcements post. staff only.
-- `/birthday message value:` - the announcement template - defaults to plain text, "happy birthday {user}!"; a full embed version is available from the dashboard. supports `{age}` too - it fills in for members who've set a birth year and turned age visibility on, and is left blank for everyone else. staff only.
+- `/birthday message value:` - the announcement template - defaults to plain text, "happy birthday {user}!"; a full embed version is available from the dashboard or [`/messages edit`](/docs/customization#message-styles). supports `{age}` too - it fills in for members who've set a birth year and turned age visibility on, and is left blank for everyone else. staff only.
 - `/birthday role:` / `clearrole` - an optional role granted for the day, removed automatically the next. staff only.
 - `/birthday status` - this server's current birthday settings, plus whether your own birthday and age are currently visible here.
 - `/birthday hide` / `show` / `reset` - override your birthday's visibility for just this server, on top of your global `/me` default - visible everywhere except one server, or the reverse. anyone can run these on themselves.
